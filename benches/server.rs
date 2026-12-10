@@ -7,9 +7,10 @@
 )]
 
 use core::net::Ipv4Addr;
+use std::hint::black_box;
+
 use criterion::{Criterion, criterion_group, criterion_main};
 use leasehund::{DhcpConfigBuilder, DhcpServer};
-use std::hint::black_box;
 
 const DISCOVER: u8 = 1;
 const REQUEST: u8 = 3;

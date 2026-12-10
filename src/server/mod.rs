@@ -2,6 +2,7 @@
 //! network stack.
 
 use core::net::{Ipv4Addr, SocketAddrV4};
+
 use heapless::Vec;
 use heapless::index_map::FnvIndexMap;
 use leasehund::config::{ConfigError, DEFAULT_LEASE_TIME, DEFAULT_MAX_DNS_SERVERS, DhcpConfig};
