@@ -2,16 +2,16 @@
 //! the core. Compiled with the `embassy` feature (on by default).
 
 use core::convert::Infallible;
+
 use embassy_net::Stack;
+/// Reexported types from Embassy for convenience
+pub use embassy_net::udp::{BindError, RecvError};
 use embassy_net::udp::{PacketMetadata, UdpSocket};
 use embassy_time::{Duration, Instant, Timer};
 use leasehund::event::{AdmissionEvent, TransactionEvent};
 use leasehund::lease::Lease;
 use leasehund::packet::DHCP_SERVER_PORT;
 use leasehund::server::DhcpServer;
-
-/// Reexported types from Embassy for convenience
-pub use embassy_net::udp::{BindError, RecvError};
 
 /// Socket buffer size, larger than any DHCP datagram we accept.
 const SOCKET_BUFFER_SIZE: usize = 1024;

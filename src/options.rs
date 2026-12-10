@@ -83,6 +83,7 @@ pub fn message_type(data: &[u8]) -> Option<u8> {
 #[cfg(test)]
 mod tests {
     use core::net::Ipv4Addr;
+
     use leasehund::options::*;
 
     #[test]

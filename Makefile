@@ -22,6 +22,9 @@ help: ## Show this help message
 
 # Rust version - keep in sync with .github/workflows/ci.yml
 RUST_VERSION := 1.91
+# rustfmt.toml uses unstable options and needs nightly, pinned by date here, in
+# rustfmt.toml and in the CI workflow. Bump all three together.
+RUSTFMT_TOOLCHAIN := nightly-2026-12-04
 
 .PHONY: install-hooks
 install-hooks: ## Install git hooks (prevents direct push to main)
@@ -32,6 +35,7 @@ install-hooks: ## Install git hooks (prevents direct push to main)
 install-rust: ## Install Rust toolchain with required components
 	rustup toolchain install $(RUST_VERSION)
 	rustup component add rustfmt clippy --toolchain $(RUST_VERSION)
+	rustup toolchain install $(RUSTFMT_TOOLCHAIN) --profile minimal --component rustfmt
 
 .PHONY: check
 # The core alone, the core with defmt, and everything (Embassy adapter included).
@@ -44,12 +48,12 @@ check: ## Type-check all targets on every feature set
 	done
 
 .PHONY: fmt
-fmt: ## Format all code
-	cargo +$(RUST_VERSION) fmt --all
+fmt: ## Format all code (pinned nightly)
+	cargo +$(RUSTFMT_TOOLCHAIN) fmt --all
 
 .PHONY: fmt-check
 fmt-check: ## Check code formatting
-	cargo +$(RUST_VERSION) fmt --all --check
+	cargo +$(RUSTFMT_TOOLCHAIN) fmt --all --check
 
 .PHONY: lint
 lint: ## Run clippy (pedantic; no unwrap, expect, or panic outside tests) on every feature set

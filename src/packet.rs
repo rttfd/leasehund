@@ -7,6 +7,7 @@
 )]
 
 use core::net::Ipv4Addr;
+
 use leasehund::lease::Hostname;
 use leasehund::options;
 

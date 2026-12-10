@@ -1,6 +1,7 @@
 //! Building replies: where they go and which options they carry.
 
 use core::net::Ipv4Addr;
+
 use heapless::Vec;
 use leasehund::options;
 use leasehund::packet::{
