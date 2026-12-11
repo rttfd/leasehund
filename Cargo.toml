@@ -1,6 +1,6 @@
 [package]
 name = "leasehund"
-version = "0.8.1"
+version = "0.9.0"
 exclude = [".hausmeister/"]
 edition = "2024"
 rust-version = "1.100"
