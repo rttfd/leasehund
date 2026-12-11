@@ -5,26 +5,15 @@ on:
   pull_request:
     branches: [ main ]
 
+# spaeti hosts the plumbing (checkout, pinned toolchain with the clippy and
+# rustfmt components, the nightly rustfmt, the cache, the fork guard, the
+# timeout, the runner matrix); this repository owns the check, and it is
+# `make ci` — the same target a developer runs.
 jobs:
-  rust-ci:
-    name: Rust Lint & Test
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v5
-
-      - name: Set up Rust
-        run: make install-rust
-
-      - name: Cache dependencies
-        uses: actions/cache@v5
-        with:
-          path: |
-            ~/.cargo/registry
-            ~/.cargo/git
-            target
-          key: ${{ runner.os }}-cargo-${{ hashFiles('**/Cargo.lock') }}
-
-      - name: Run CI
-        run: make ci
+  ci:
+    uses: kakilangit/spaeti/.github/workflows/reusable-rust-ci.yml@v0.9.0
+    with:
+      runners: '[{"name": "ubuntu", "labels": ["ubuntu-latest"]}]'
+      toolchain: "1.91"
+      rustfmt-nightly: "nightly-2026-12-04"
+      gate: '[{"name": "make ci", "run": "make ci"}]'
