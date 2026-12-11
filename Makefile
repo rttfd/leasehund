@@ -20,8 +20,9 @@ help: ## Show this help message
 	@echo "Available targets:"
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-20s\033[0m %s\n", $$1, $$2}'
 
-# Rust version - keep in sync with .github/workflows/ci.yml
-RUST_VERSION := 1.91
+# Rust version - keep in sync with .github/workflows/ci.yml. The latest
+# stable, and the MSRV this crate declares (`rust-version` in Cargo.toml).
+RUST_VERSION := 1.100
 # rustfmt.toml uses unstable options and needs nightly, pinned by date here, in
 # rustfmt.toml and in the CI workflow. Bump all three together.
 RUSTFMT_TOOLCHAIN := nightly-2026-12-04
