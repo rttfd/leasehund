@@ -20,8 +20,9 @@ help: ## Show this help message
 	@echo "Available targets:"
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-20s\033[0m %s\n", $$1, $$2}'
 
-# Rust version - keep in sync with .github/workflows/ci.yml
-RUST_VERSION := 1.91
+# Rust version - keep in sync with .github/workflows/ci.yml. The latest
+# stable, and the MSRV this crate declares (`rust-version` in Cargo.toml).
+RUST_VERSION := 1.100
 # rustfmt.toml uses unstable options and needs nightly, pinned by date here, in
 # rustfmt.toml and in the CI workflow. Bump all three together.
 RUSTFMT_TOOLCHAIN := nightly-2026-12-04
@@ -140,7 +141,7 @@ publish-dry-run: ## Dry run of publishing to crates.io
 	cargo +$(RUST_VERSION) publish --dry-run --all-features
 
 .PHONY: publish
-publish: ## Publish crate to crates.io (requires CARGO_REGISTRY_TOKEN)
+publish: ## Publish crate to crates.io (needs a crates.io token; CI's comes from Trusted Publishing)
 	cargo +$(RUST_VERSION) publish --all-features
 
 .PHONY: update-deps

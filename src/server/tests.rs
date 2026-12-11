@@ -1274,7 +1274,7 @@ fn add_pool_validation() {
     ] {
         assert_eq!(server.add_pool(pool), Err(error), "{pool:?}");
     }
-    assert!(server.pools().is_empty());
+    assert_eq!(server.pools(), []);
 
     let first = SubnetPool::new(mask, remote(1), remote(9));
     server.add_pool(first).unwrap();
