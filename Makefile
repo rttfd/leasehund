@@ -141,7 +141,7 @@ publish-dry-run: ## Dry run of publishing to crates.io
 	cargo +$(RUST_VERSION) publish --dry-run --all-features
 
 .PHONY: publish
-publish: ## Publish crate to crates.io (requires CARGO_REGISTRY_TOKEN)
+publish: ## Publish crate to crates.io (needs a crates.io token; CI's comes from Trusted Publishing)
 	cargo +$(RUST_VERSION) publish --all-features
 
 .PHONY: update-deps
